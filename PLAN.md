@@ -1,0 +1,51 @@
+# Plan de la versión 1
+
+Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por tarea.
+
+## Fase 0: base del proyecto ✅
+- [x] React + TypeScript + Vite
+- [x] Tailwind, React Router, TanStack Query
+- [x] Vitest + Testing Library
+- [x] Lista de incidencias con búsqueda y filtros guardados en la URL
+- [x] Página de detalle y página 404
+
+## Fase 1: lista de incidencias completa
+- [ ] Ordenar por columna (fecha, prioridad, estado), guardado en la URL
+- [ ] Paginación (10 por página), guardada en la URL
+- [ ] Botón "Limpiar filtros"
+- [ ] Más datos ficticios (unas 40 incidencias) para que se note la paginación
+- [ ] Vista en tarjetas en móvil en lugar de tabla
+
+## Fase 2: Supabase
+- [ ] Crear proyecto en Supabase y tablas `tickets`, `comments`, `profiles`
+- [ ] Guardar las claves en `.env.local` (nunca en Git) y añadir `.env.example`
+- [ ] Cambiar `src/api/tickets.ts` para leer de Supabase
+- [ ] Script SQL con los datos de ejemplo en `supabase/seed.sql`
+
+## Fase 3: login y roles
+- [ ] Página de login con Supabase Auth
+- [ ] Rutas protegidas: sin sesión, redirige a `/login`
+- [ ] Roles `agente` y `supervisor` en la tabla `profiles`
+- [ ] Botones "Entrar como agente demo" y "Entrar como supervisor demo"
+- [ ] Reglas RLS en Supabase: cada rol solo puede hacer lo que le toca
+
+## Fase 4: crear y gestionar incidencias
+- [ ] Formulario de nueva incidencia (React Hook Form + Zod)
+- [ ] Cambiar estado y prioridad desde el detalle (`useMutation`)
+- [ ] Asignar incidencia a un agente (solo supervisor)
+- [ ] Comentarios en el detalle
+- [ ] Historial de cambios
+- [ ] Avisos de éxito o error tras cada acción
+
+## Fase 5: calidad y publicación
+- [ ] Revisar accesibilidad: teclado, foco visible, etiquetas, contraste
+- [ ] Tests de formularios y permisos por rol
+- [ ] 1 o 2 tests de punta a punta con Playwright (login → crear incidencia)
+- [ ] GitHub Actions: lint, tests y build en cada push
+- [ ] Desplegar en Vercel
+- [ ] README final con capturas, demo y decisiones técnicas
+
+## Versión 2 (después)
+- Panel del supervisor con métricas y gráficos
+- Tablero Kanban con arrastrar y soltar
+- Actualizaciones en tiempo real con Supabase Realtime
