@@ -1,4 +1,5 @@
 import type { TicketPriority, TicketStatus } from '../types/ticket'
+import type { SortField } from './sortTickets'
 
 export const statusStyles: Record<TicketStatus, { label: string; className: string }> = {
   abierta: { label: 'Abierta', className: 'bg-blue-100 text-blue-800' },
@@ -14,5 +15,14 @@ export const priorityStyles: Record<TicketPriority, { label: string; className: 
   urgente: { label: 'Urgente', className: 'bg-red-100 text-red-800' },
 }
 
-export const statusLabel = (status: TicketStatus) => statusStyles[status].label
+export const sortFieldLabels: Record<SortField, string> = {
+  id: 'Nº',
+  title: 'Título',
+  customer: 'Cliente',
+  status: 'Estado',
+  priority: 'Prioridad',
+  updatedAt: 'Actualizada',
+}
+
+export const statusLabel =(status: TicketStatus) => statusStyles[status].label
 export const priorityLabel = (priority: TicketPriority) => priorityStyles[priority].label

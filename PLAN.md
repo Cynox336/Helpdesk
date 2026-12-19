@@ -9,12 +9,12 @@ Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por
 - [x] Lista de incidencias con búsqueda y filtros guardados en la URL
 - [x] Página de detalle y página 404
 
-## Fase 1: lista de incidencias completa
-- [ ] Ordenar por columna (fecha, prioridad, estado), guardado en la URL
-- [ ] Paginación (10 por página), guardada en la URL
-- [ ] Botón "Limpiar filtros"
-- [ ] Más datos ficticios (unas 40 incidencias) para que se note la paginación
-- [ ] Vista en tarjetas en móvil en lugar de tabla
+## Fase 1: lista de incidencias completa ✅
+- [x] Ordenar por columna (fecha, prioridad, estado), guardado en la URL
+- [x] Paginación (10 por página), guardada en la URL
+- [x] Botón "Limpiar filtros"
+- [x] Más datos ficticios (unas 40 incidencias) para que se note la paginación
+- [x] Vista en tarjetas en móvil en lugar de tabla
 
 ## Fase 2: Supabase
 - [ ] Crear proyecto en Supabase y tablas `tickets`, `comments`, `profiles`

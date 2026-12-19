@@ -1,17 +1,59 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router'
 import { getTickets } from '../api/tickets'
+import { Pagination } from '../components/Pagination'
 import { PriorityBadge, StatusBadge } from '../components/StatusBadge'
-import { filterTickets, type TicketFilters } from '../lib/filterTickets'
-import { priorityLabel, statusLabel } from '../lib/labels'
+import { filterTickets } from '../lib/filterTickets'
+import { priorityLabel, sortFieldLabels, statusLabel } from '../lib/labels'
+import { paginate } from '../lib/paginate'
 import {
-  TICKET_PRIORITIES,
-  TICKET_STATUSES,
-  type TicketPriority,
-  type TicketStatus,
-} from '../types/ticket'
+  DEFAULT_SORT,
+  SORT_FIELDS,
+  defaultDirectionFor,
+  sortTickets,
+  type SortDirection,
+  type SortField,
+  type TicketSort,
+} from '../lib/sortTickets'
+import { FILTER_PARAMS, PARAM, hasActiveFilters, parseTicketQuery } from '../lib/ticketQuery'
+import { TICKET_PRIORITIES, TICKET_STATUSES } from '../types/ticket'
+
+const PAGE_SIZE = 10
 
 const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'short' })
+
+const fieldClass = 'rounded-md border border-slate-300 bg-white px-3 py-2'
+
+const cellClass =
+  'flex justify-between gap-4 py-1 before:font-medium before:text-slate-500 before:content-[attr(data-label)] md:table-cell md:px-4 md:py-2 md:before:content-none'
+
+const directionLabel: Record<SortDirection, string> = { asc: 'ascendente', desc: 'descendente' }
+
+interface SortableHeaderProps {
+  field: SortField
+  sort: TicketSort
+  onSort: (field: SortField) => void
+}
+
+function SortableHeader({ field, sort, onSort }: SortableHeaderProps) {
+  const active = sort.field === field
+  const ariaSort = active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined
+
+  return (
+    <th scope="col" aria-sort={ariaSort} className="px-4 py-2">
+      <button
+        type="button"
+        onClick={() => onSort(field)}
+        className="inline-flex items-center gap-1 font-medium hover:text-slate-900"
+      >
+        {sortFieldLabels[field]}
+        <span aria-hidden="true" className="w-3 text-xs">
+          {active ? (sort.direction === 'asc' ? '▲' : '▼') : ''}
+        </span>
+      </button>
+    </th>
+  )
+}
 
 export function TicketsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -20,47 +62,68 @@ export function TicketsPage() {
     queryFn: getTickets,
   })
 
-  const filters: TicketFilters = {
-    search: searchParams.get('q') ?? '',
-    status: (searchParams.get('estado') as TicketStatus | null) ?? '',
-    priority: (searchParams.get('prioridad') as TicketPriority | null) ?? '',
-  }
+  const { filters, sort, page } = parseTicketQuery(searchParams)
 
-  const updateParam = (key: string, value: string) => {
+  const updateParams = (changes: Record<string, string | null>) => {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev)
-        if (value) next.set(key, value)
-        else next.delete(key)
+        for (const [key, value] of Object.entries(changes)) {
+          if (value) next.set(key, value)
+          else next.delete(key)
+        }
         return next
       },
       { replace: true },
     )
   }
 
-  const tickets = data ? filterTickets(data, filters) : []
+  const setFilter = (key: string, value: string) => updateParams({ [key]: value, [PARAM.page]: null })
+
+  const setSort = (next: TicketSort) => {
+    const isDefault = next.field === DEFAULT_SORT.field && next.direction === DEFAULT_SORT.direction
+    updateParams({
+      [PARAM.sort]: isDefault ? null : next.field,
+      [PARAM.direction]: isDefault ? null : next.direction,
+      [PARAM.page]: null,
+    })
+  }
+
+  const toggleSort = (field: SortField) =>
+    setSort(
+      field === sort.field
+        ? { field, direction: sort.direction === 'asc' ? 'desc' : 'asc' }
+        : { field, direction: defaultDirectionFor(field) },
+    )
+
+  const clearFilters = () =>
+    updateParams(Object.fromEntries([...FILTER_PARAMS, PARAM.page].map((key) => [key, null])))
+
+  const setPage = (next: number) => updateParams({ [PARAM.page]: next > 1 ? String(next) : null })
+
+  const result = data ? paginate(sortTickets(filterTickets(data, filters), sort), page, PAGE_SIZE) : null
 
   return (
     <section>
       <h1 className="mb-4 text-2xl font-semibold">Incidencias</h1>
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid items-end gap-3 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_auto]">
         <label className="flex flex-col gap-1 text-sm">
           Buscar
           <input
             type="search"
             value={filters.search}
-            onChange={(e) => updateParam('q', e.target.value)}
+            onChange={(e) => setFilter(PARAM.search, e.target.value)}
             placeholder="Título, cliente o nº"
-            className="rounded-md border border-slate-300 bg-white px-3 py-2"
+            className={fieldClass}
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
           Estado
           <select
             value={filters.status}
-            onChange={(e) => updateParam('estado', e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-3 py-2"
+            onChange={(e) => setFilter(PARAM.status, e.target.value)}
+            className={fieldClass}
           >
             <option value="">Todos</option>
             {TICKET_STATUSES.map((s) => (
@@ -74,8 +137,8 @@ export function TicketsPage() {
           Prioridad
           <select
             value={filters.priority}
-            onChange={(e) => updateParam('prioridad', e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-3 py-2"
+            onChange={(e) => setFilter(PARAM.priority, e.target.value)}
+            className={fieldClass}
           >
             <option value="">Todas</option>
             {TICKET_PRIORITIES.map((p) => (
@@ -85,49 +148,90 @@ export function TicketsPage() {
             ))}
           </select>
         </label>
+        <label className="flex flex-col gap-1 text-sm md:hidden">
+          Ordenar por
+          <select
+            value={`${sort.field}:${sort.direction}`}
+            onChange={(e) => {
+              const [field, direction] = e.target.value.split(':') as [SortField, SortDirection]
+              setSort({ field, direction })
+            }}
+            className={fieldClass}
+          >
+            {SORT_FIELDS.flatMap((field) =>
+              (['asc', 'desc'] as const).map((direction) => (
+                <option key={`${field}:${direction}`} value={`${field}:${direction}`}>
+                  {sortFieldLabels[field]} ({directionLabel[direction]})
+                </option>
+              )),
+            )}
+          </select>
+        </label>
+        <button
+          type="button"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters(filters)}
+          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 md:col-span-1"
+        >
+          Limpiar filtros
+        </button>
       </div>
 
       {isPending && <p className="text-slate-500">Cargando incidencias…</p>}
       {isError && <p className="text-red-700">Error: {error.message}</p>}
-      {data && tickets.length === 0 && (
-        <p className="text-slate-500">No hay incidencias que coincidan con los filtros.</p>
+
+      {result && (
+        <p aria-live="polite" className="mb-2 text-sm text-slate-600">
+          {result.total === 0
+            ? 'No hay incidencias que coincidan con los filtros.'
+            : `Mostrando ${result.from}–${result.to} de ${result.total} incidencias`}
+        </p>
       )}
 
-      {tickets.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-100 text-slate-600">
-              <tr>
-                <th className="px-4 py-2">Nº</th>
-                <th className="px-4 py-2">Título</th>
-                <th className="px-4 py-2">Cliente</th>
-                <th className="px-4 py-2">Estado</th>
-                <th className="px-4 py-2">Prioridad</th>
-                <th className="px-4 py-2">Actualizada</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tickets.map((t) => (
-                <tr key={t.id} className="border-t border-slate-100 hover:bg-slate-50">
-                  <td className="px-4 py-2 text-slate-500">#{t.id}</td>
-                  <td className="px-4 py-2">
-                    <Link to={`/tickets/${t.id}`} className="font-medium text-indigo-700 hover:underline">
-                      {t.title}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-2">{t.customer}</td>
-                  <td className="px-4 py-2">
-                    <StatusBadge status={t.status} />
-                  </td>
-                  <td className="px-4 py-2">
-                    <PriorityBadge priority={t.priority} />
-                  </td>
-                  <td className="px-4 py-2 text-slate-500">{dateFormat.format(new Date(t.updatedAt))}</td>
+      {result && result.total > 0 && (
+        <>
+          <div className="mb-4 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table className="block w-full text-left text-sm md:table">
+              <thead className="hidden bg-slate-100 text-slate-600 md:table-header-group">
+                <tr>
+                  {SORT_FIELDS.map((field) => (
+                    <SortableHeader key={field} field={field} sort={sort} onSort={toggleSort} />
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="block md:table-row-group">
+                {result.items.map((t) => (
+                  <tr
+                    key={t.id}
+                    className="block border-t border-slate-100 p-4 first:border-t-0 hover:bg-slate-50 md:table-row md:p-0 md:first:border-t"
+                  >
+                    <td data-label="Nº" className={`${cellClass} text-slate-500`}>
+                      #{t.id}
+                    </td>
+                    <td className="block py-1 text-base md:table-cell md:px-4 md:py-2 md:text-sm">
+                      <Link to={`/tickets/${t.id}`} className="font-medium text-indigo-700 hover:underline">
+                        {t.title}
+                      </Link>
+                    </td>
+                    <td data-label="Cliente" className={cellClass}>
+                      {t.customer}
+                    </td>
+                    <td data-label="Estado" className={cellClass}>
+                      <StatusBadge status={t.status} />
+                    </td>
+                    <td data-label="Prioridad" className={cellClass}>
+                      <PriorityBadge priority={t.priority} />
+                    </td>
+                    <td data-label="Actualizada" className={`${cellClass} text-slate-500`}>
+                      {dateFormat.format(new Date(t.updatedAt))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Pagination page={result.page} totalPages={result.totalPages} onPageChange={setPage} />
+        </>
       )}
     </section>
   )
