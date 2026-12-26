@@ -1,3 +1,4 @@
+import type { Role } from '../types/profile'
 import type { TicketPriority, TicketStatus } from '../types/ticket'
 import type { SortField } from './sortTickets'
 
@@ -13,6 +14,11 @@ export const priorityStyles: Record<TicketPriority, { label: string; className: 
   media: { label: 'Media', className: 'border-blue-500 bg-blue-950 text-blue-300' },
   alta: { label: 'Alta', className: 'border-purple-500 bg-purple-950 text-purple-300' },
   urgente: { label: 'Urgente', className: 'border-orange-500 bg-orange-950 text-orange-300' },
+}
+
+export const roleLabels: Record<Role, string> = {
+  agente: 'Agente',
+  supervisor: 'Supervisor',
 }
 
 export const sortFieldLabels: Record<SortField, string> = {

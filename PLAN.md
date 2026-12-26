@@ -22,14 +22,15 @@ Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por
 - [x] Cambiar `src/api/tickets.ts` para leer de Supabase
 - [x] Script SQL con los datos de ejemplo en `supabase/seed.sql`
 
-## Fase 3: login y roles
-- [ ] Página de login con Supabase Auth
-- [ ] Rutas protegidas: sin sesión, redirige a `/login`
-- [ ] Roles `agente` y `supervisor` en la tabla `profiles`
-- [ ] Botones "Entrar como agente demo" y "Entrar como supervisor demo"
-- [ ] Reglas RLS en Supabase: cada rol solo puede hacer lo que le toca
+## Fase 3: login y roles ✅
+- [x] Página de login con Supabase Auth
+- [x] Rutas protegidas: sin sesión, redirige a `/login`
+- [x] Roles `agente` y `supervisor` en la tabla `profiles`
+- [x] Botones "Entrar como agente demo" y "Entrar como supervisor demo"
+- [x] Reglas RLS de lectura: solo con sesión, y cada rol ve los perfiles que le tocan
 
 ## Fase 4: crear y gestionar incidencias
+- [ ] Reglas RLS de escritura: cada rol solo puede cambiar lo que le toca
 - [ ] Formulario de nueva incidencia (React Hook Form + Zod)
 - [ ] Cambiar estado y prioridad desde el detalle (`useMutation`)
 - [ ] Asignar incidencia a un agente (solo supervisor)
