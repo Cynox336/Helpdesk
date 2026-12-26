@@ -16,11 +16,11 @@ Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por
 - [x] Más datos ficticios (unas 40 incidencias) para que se note la paginación
 - [x] Vista en tarjetas en móvil en lugar de tabla
 
-## Fase 2: Supabase
-- [ ] Crear proyecto en Supabase y tablas `tickets`, `comments`, `profiles`
-- [ ] Guardar las claves en `.env.local` (nunca en Git) y añadir `.env.example`
-- [ ] Cambiar `src/api/tickets.ts` para leer de Supabase
-- [ ] Script SQL con los datos de ejemplo en `supabase/seed.sql`
+## Fase 2: Supabase ✅
+- [x] Crear proyecto en Supabase y tablas `tickets`, `comments`, `profiles`
+- [x] Guardar las claves en `.env.local` (nunca en Git) y añadir `.env.example`
+- [x] Cambiar `src/api/tickets.ts` para leer de Supabase
+- [x] Script SQL con los datos de ejemplo en `supabase/seed.sql`
 
 ## Fase 3: login y roles
 - [ ] Página de login con Supabase Auth

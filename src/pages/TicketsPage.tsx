@@ -22,10 +22,10 @@ const PAGE_SIZE = 10
 
 const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'short' })
 
-const fieldClass = 'rounded-md border border-slate-300 bg-white px-3 py-2'
+const fieldClass = 'rounded-md border border-amber-900 bg-stone-900 px-3 py-2 text-stone-100 placeholder:text-stone-400'
 
 const cellClass =
-  'flex justify-between gap-4 py-1 before:font-medium before:text-slate-500 before:content-[attr(data-label)] md:table-cell md:px-4 md:py-2 md:before:content-none'
+  'flex justify-between gap-4 py-1 before:font-medium before:text-stone-400 before:content-[attr(data-label)] md:table-cell md:px-4 md:py-2 md:before:content-none'
 
 const directionLabel: Record<SortDirection, string> = { asc: 'ascendente', desc: 'descendente' }
 
@@ -44,7 +44,7 @@ function SortableHeader({ field, sort, onSort }: SortableHeaderProps) {
       <button
         type="button"
         onClick={() => onSort(field)}
-        className="inline-flex items-center gap-1 font-medium hover:text-slate-900"
+        className="inline-flex items-center gap-1 font-medium hover:text-amber-100"
       >
         {sortFieldLabels[field]}
         <span aria-hidden="true" className="w-3 text-xs">
@@ -105,7 +105,7 @@ export function TicketsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-semibold">Incidencias</h1>
+      <h1 className="mb-4 font-display text-3xl font-bold text-amber-300">Tablón de incidencias</h1>
 
       <div className="mb-4 grid items-end gap-3 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_auto]">
         <label className="flex flex-col gap-1 text-sm">
@@ -114,7 +114,7 @@ export function TicketsPage() {
             type="search"
             value={filters.search}
             onChange={(e) => setFilter(PARAM.search, e.target.value)}
-            placeholder="Título, cliente o nº"
+            placeholder="Título, aventurero o nº"
             className={fieldClass}
           />
         </label>
@@ -171,17 +171,17 @@ export function TicketsPage() {
           type="button"
           onClick={clearFilters}
           disabled={!hasActiveFilters(filters)}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 md:col-span-1"
+          className="rounded-md border border-amber-700 bg-stone-900 px-3 py-2 text-sm text-amber-200 hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 md:col-span-1"
         >
           Limpiar filtros
         </button>
       </div>
 
-      {isPending && <p className="text-slate-500">Cargando incidencias…</p>}
-      {isError && <p className="text-red-700">Error: {error.message}</p>}
+      {isPending && <p className="text-stone-400">Cargando incidencias…</p>}
+      {isError && <p className="text-red-400">Error: {error.message}</p>}
 
       {result && (
-        <p aria-live="polite" className="mb-2 text-sm text-slate-600">
+        <p aria-live="polite" className="mb-2 text-sm text-stone-300">
           {result.total === 0
             ? 'No hay incidencias que coincidan con los filtros.'
             : `Mostrando ${result.from}–${result.to} de ${result.total} incidencias`}
@@ -190,9 +190,9 @@ export function TicketsPage() {
 
       {result && result.total > 0 && (
         <>
-          <div className="mb-4 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+          <div className="mb-4 overflow-x-auto rounded-lg border-2 border-amber-800 bg-stone-900 shadow-lg shadow-black/50">
             <table className="block w-full text-left text-sm md:table">
-              <thead className="hidden bg-slate-100 text-slate-600 md:table-header-group">
+              <thead className="hidden bg-stone-800 font-display text-amber-300 md:table-header-group">
                 <tr>
                   {SORT_FIELDS.map((field) => (
                     <SortableHeader key={field} field={field} sort={sort} onSort={toggleSort} />
@@ -203,17 +203,17 @@ export function TicketsPage() {
                 {result.items.map((t) => (
                   <tr
                     key={t.id}
-                    className="block border-t border-slate-100 p-4 first:border-t-0 hover:bg-slate-50 md:table-row md:p-0 md:first:border-t"
+                    className="block border-t border-stone-700 p-4 first:border-t-0 hover:bg-stone-800 md:table-row md:p-0 md:first:border-t"
                   >
-                    <td data-label="Nº" className={`${cellClass} text-slate-500`}>
+                    <td data-label="Nº" className={`${cellClass} text-stone-400`}>
                       #{t.id}
                     </td>
                     <td className="block py-1 text-base md:table-cell md:px-4 md:py-2 md:text-sm">
-                      <Link to={`/tickets/${t.id}`} className="font-medium text-indigo-700 hover:underline">
+                      <Link to={`/tickets/${t.id}`} className="font-medium text-amber-200 hover:underline">
                         {t.title}
                       </Link>
                     </td>
-                    <td data-label="Cliente" className={cellClass}>
+                    <td data-label="Aventurero" className={cellClass}>
                       {t.customer}
                     </td>
                     <td data-label="Estado" className={cellClass}>
@@ -222,7 +222,7 @@ export function TicketsPage() {
                     <td data-label="Prioridad" className={cellClass}>
                       <PriorityBadge priority={t.priority} />
                     </td>
-                    <td data-label="Actualizada" className={`${cellClass} text-slate-500`}>
+                    <td data-label="Actualizada" className={`${cellClass} text-stone-400`}>
                       {dateFormat.format(new Date(t.updatedAt))}
                     </td>
                   </tr>

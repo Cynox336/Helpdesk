@@ -2,8 +2,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { getTickets } from '../api/tickets'
+import { mockTickets } from '../data/mockTickets'
 import { TicketsPage } from './TicketsPage'
+
+vi.mock('../api/tickets')
+
+beforeEach(() => {
+  vi.mocked(getTickets).mockResolvedValue(mockTickets)
+})
 
 function renderPage(initialUrl = '/tickets') {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -22,24 +30,24 @@ describe('TicketsPage', () => {
   it('muestra la primera página con las incidencias más recientes', async () => {
     renderPage()
     expect(screen.getByText(/cargando incidencias/i)).toBeInTheDocument()
-    expect(await screen.findByText('Envío urgente no llegó a tiempo')).toBeInTheDocument()
+    expect(await screen.findByText('Dragón suelto en la plaza del mercado')).toBeInTheDocument()
     expect(screen.getByText('Mostrando 1–10 de 40 incidencias')).toBeInTheDocument()
     expect(bodyRows()).toHaveLength(10)
-    expect(screen.queryByText('No puede acceder a su cuenta')).not.toBeInTheDocument()
+    expect(screen.queryByText('No recuerda la contraseña de su cámara del tesoro')).not.toBeInTheDocument()
   })
 
   it('filtra al escribir en el buscador', async () => {
     renderPage()
-    await screen.findByText('Envío urgente no llegó a tiempo')
+    await screen.findByText('Dragón suelto en la plaza del mercado')
     await userEvent.type(screen.getByLabelText(/buscar/i), 'devolución')
-    expect(screen.getByText('Solicitud de devolución')).toBeInTheDocument()
+    expect(screen.getByText('Devolución de una espada maldita')).toBeInTheDocument()
     expect(screen.getByText('Mostrando 1–1 de 1 incidencias')).toBeInTheDocument()
   })
 
   it('aplica los filtros que vienen en la URL', async () => {
     renderPage('/tickets?estado=cerrada')
-    expect(await screen.findByText('No puede acceder a su cuenta')).toBeInTheDocument()
-    expect(screen.queryByText('El pedido no ha llegado')).not.toBeInTheDocument()
+    expect(await screen.findByText('No recuerda la contraseña de su cámara del tesoro')).toBeInTheDocument()
+    expect(screen.queryByText('El grifo mensajero no ha llegado')).not.toBeInTheDocument()
   })
 
   it('avisa cuando ningún resultado coincide', async () => {
@@ -48,21 +56,27 @@ describe('TicketsPage', () => {
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 
+  it('muestra un error si falla la carga', async () => {
+    vi.mocked(getTickets).mockRejectedValue(new Error('Sin conexión'))
+    renderPage()
+    expect(await screen.findByText('Error: Sin conexión')).toBeInTheDocument()
+  })
+
   it('cambia de página', async () => {
     renderPage()
-    await screen.findByText('Envío urgente no llegó a tiempo')
+    await screen.findByText('Dragón suelto en la plaza del mercado')
     expect(screen.getByRole('button', { name: 'Anterior' })).toBeDisabled()
 
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
     expect(screen.getByText('Página 2 de 4')).toBeInTheDocument()
     expect(screen.getByText('Mostrando 11–20 de 40 incidencias')).toBeInTheDocument()
-    expect(screen.queryByText('Envío urgente no llegó a tiempo')).not.toBeInTheDocument()
+    expect(screen.queryByText('Dragón suelto en la plaza del mercado')).not.toBeInTheDocument()
   })
 
   it('ordena al pulsar la cabecera de una columna', async () => {
     renderPage()
-    await screen.findByText('Envío urgente no llegó a tiempo')
+    await screen.findByText('Dragón suelto en la plaza del mercado')
     const priorityHeader = screen.getByRole('columnheader', { name: /prioridad/i })
 
     await userEvent.click(within(priorityHeader).getByRole('button'))
@@ -82,8 +96,8 @@ describe('TicketsPage', () => {
   })
 
   it('limpia los filtros', async () => {
-    renderPage('/tickets?estado=cerrada&q=cuenta')
-    await screen.findByText('No puede acceder a su cuenta')
+    renderPage('/tickets?estado=cerrada&q=contraseña')
+    await screen.findByText('No recuerda la contraseña de su cámara del tesoro')
     const clearButton = screen.getByRole('button', { name: 'Limpiar filtros' })
 
     await userEvent.click(clearButton)

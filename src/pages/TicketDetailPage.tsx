@@ -12,28 +12,29 @@ export function TicketDetailPage() {
 
   return (
     <section>
-      <Link to="/tickets" className="text-sm text-indigo-700 hover:underline">
+      <Link to="/tickets" className="text-sm text-amber-300 hover:underline">
         ← Volver a incidencias
       </Link>
 
-      {isPending && <p className="mt-4 text-slate-500">Cargando…</p>}
-      {isError && <p className="mt-4 text-red-700">{error.message}</p>}
+      {isPending && <p className="mt-4 text-stone-400">Cargando…</p>}
+      {isError && <p className="mt-4 text-red-400">Error: {error.message}</p>}
+      {ticket === null && <p className="mt-4 text-stone-300">Esta incidencia no existe.</p>}
 
       {ticket && (
-        <article className="mt-4 rounded-lg border border-slate-200 bg-white p-6">
-          <p className="text-sm text-slate-500">Incidencia #{ticket.id}</p>
-          <h1 className="mb-3 text-2xl font-semibold">{ticket.title}</h1>
-          <div className="mb-4 flex gap-2">
+        <article className="mt-4 rounded-lg border-4 border-double border-amber-800 bg-amber-100 p-6 text-stone-900 shadow-lg shadow-black/50">
+          <p className="text-sm text-stone-600">Incidencia #{ticket.id}</p>
+          <h1 className="mb-3 font-display text-2xl font-bold">{ticket.title}</h1>
+          <div className="mb-4 flex flex-wrap items-center gap-4">
             <StatusBadge status={ticket.status} />
             <PriorityBadge priority={ticket.priority} />
           </div>
           <dl className="mb-4 grid gap-2 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-slate-500">Cliente</dt>
+              <dt className="text-stone-600">Aventurero</dt>
               <dd>{ticket.customer}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">Asignada a</dt>
+              <dt className="text-stone-600">Asignada a</dt>
               <dd>{ticket.assignee ?? 'Sin asignar'}</dd>
             </div>
           </dl>

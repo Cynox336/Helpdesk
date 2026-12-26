@@ -23,9 +23,9 @@ describe('sortTickets', () => {
 
   it('ordena por cliente teniendo en cuenta las tildes', () => {
     const result = sortTickets(mockTickets, { field: 'customer', direction: 'asc' })
-    expect(result[0].customer).toBe('Adrián Peña')
-    expect(result[1].customer).toBe('Alba Delgado')
-    expect(result[2].customer).toBe('Álvaro Castro')
+    expect(result[0].customer).toBe('Adra Pielroble')
+    expect(result[1].customer).toBe('Aelis Vientoclaro')
+    expect(result[2].customer).toBe('Áldric Forjanegra')
   })
 
   it('desempata por número para que el orden sea estable', () => {

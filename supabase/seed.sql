@@ -1,0 +1,57 @@
+insert into public.tickets
+  (id, title, description, customer, status, priority, assignee, created_at, updated_at)
+values
+  (1, 'El grifo mensajero no ha llegado', 'Lleva diez días esperando un paquete que debía traer un grifo del gremio.', 'Thalia Hojaplata', 'abierta', 'alta', null, '2026-12-01T09:15:00Z', '2026-12-01T09:15:00Z'),
+  (2, 'Cobro doble en la subasta de la capital', 'Le han descontado dos veces el oro por el mismo escudo.', 'Bron Martillogrís', 'en_progreso', 'urgente', 'Brisa la Escriba', '2026-12-02T11:40:00Z', '2026-12-03T08:05:00Z'),
+  (3, 'Cambiar dirección del cofre encantado', 'Quiere recibir el cofre en su torre y no en la taberna.', 'Elowen Brisalunar', 'resuelta', 'media', 'Brisa la Escriba', '2026-12-03T15:20:00Z', '2026-12-04T10:00:00Z'),
+  (4, 'El bastón arcano llegó partido', 'El bastón venía roto en dos y solo lanza chispas.', 'Zoltan el Miope', 'abierta', 'media', null, '2026-12-05T17:45:00Z', '2026-12-05T17:45:00Z'),
+  (5, 'No recuerda la contraseña de su cámara del tesoro', 'El guardián de piedra no le deja pasar sin la palabra secreta.', 'Mirna Dedoságiles', 'cerrada', 'baja', 'Maestre Aldous', '2026-11-28T08:30:00Z', '2026-11-29T12:10:00Z'),
+  (6, 'Devolución de una espada maldita', 'La espada le susurra por las noches y quiere devolverla.', 'Garrick Ruiz del Valle', 'en_progreso', 'baja', 'Brisa la Escriba', '2026-12-06T13:00:00Z', '2026-12-07T09:30:00Z'),
+  (7, 'El pergamino de descuento no funciona', 'El mercader dice que las runas del pergamino han caducado.', 'Pipa Botaligera', 'abierta', 'media', null, '2026-12-08T10:20:00Z', '2026-12-08T10:20:00Z'),
+  (8, 'Contrato de misión a nombre de otro clan', 'El sello del contrato pertenece a un clan rival.', 'Durgan Barbarroja', 'en_progreso', 'media', 'Brisa la Escriba', '2026-11-20T12:00:00Z', '2026-12-02T16:45:00Z'),
+  (9, 'Botín de mazmorra incompleto', 'Faltan dos gemas de las cinco que prometía el encargo.', 'Lyra Cantoscuro', 'abierta', 'alta', null, '2026-12-09T09:05:00Z', '2026-12-09T09:05:00Z'),
+  (10, 'Armadura de talla gigante para un mediano', 'Pidió una cota de malla pequeña y cabe entera dentro del casco.', 'Tobin Piesligeros', 'resuelta', 'baja', 'Brisa la Escriba', '2026-11-25T18:10:00Z', '2026-11-27T11:00:00Z'),
+  (11, 'El banco goblin rechaza su oro', 'Las monedas son auténticas, pero el cajero insiste en morderlas todas.', 'Marla Puñoférreo', 'en_progreso', 'alta', 'Brisa la Escriba', '2026-12-07T14:30:00Z', '2026-12-10T10:15:00Z'),
+  (12, 'Consulta sobre viajes en dragón', 'Pregunta cuánto tarda un dragón de carga en llegar a las islas.', 'Rurik Pasolargo', 'cerrada', 'baja', 'Brisa la Escriba', '2026-11-12T09:40:00Z', '2026-11-13T10:00:00Z'),
+  (13, 'Poción de curación agotada antes de la incursión', 'Pagó veinte pociones, no quedan y su grupo parte al amanecer.', 'Seraphine Alborada', 'abierta', 'urgente', null, '2026-12-11T08:50:00Z', '2026-12-11T08:50:00Z'),
+  (14, 'Pagar con gemas en lugar de oro', 'Prefiere saldar la deuda con rubíes de su última aventura.', 'Oskar Tresanillos', 'resuelta', 'baja', 'Maestre Aldous', '2026-11-18T13:25:00Z', '2026-11-19T09:00:00Z'),
+  (15, 'El mapa mágico no muestra el camino', 'El punto que indica su posición gira sin parar.', 'Nerea Rosavientos', 'en_progreso', 'media', 'Brisa la Escriba', '2026-12-04T11:10:00Z', '2026-12-06T15:30:00Z'),
+  (16, 'Cancelar la invocación de un demonio', 'Se equivocó de círculo y quiere anular el ritual a tiempo.', 'Hugo Velanegra', 'resuelta', 'alta', 'Brisa la Escriba', '2026-12-01T07:55:00Z', '2026-12-01T12:20:00Z'),
+  (17, 'Garantía de un gólem doméstico', 'El gólem barría la torre, pero lleva ocho lunas sin moverse.', 'Irena Piedraviva', 'abierta', 'media', null, '2026-12-10T16:40:00Z', '2026-12-10T16:40:00Z'),
+  (18, 'El grifo no encontró la torre invisible', 'El mensajero dio tres vueltas y marcó al mago como ausente.', 'Selwyn el Oculto', 'en_progreso', 'alta', 'Maestre Aldous', '2026-12-05T10:00:00Z', '2026-12-08T13:15:00Z'),
+  (19, 'Duda sobre los espejos de adivinación', 'Quiere saber quién puede verle a través de su espejo.', 'Paola Ojodegato', 'cerrada', 'baja', 'Brisa la Escriba', '2026-11-15T17:00:00Z', '2026-11-16T09:30:00Z'),
+  (20, 'Reliquia retenida en el portal del norte', 'Los guardianes del portal exigen un permiso para reliquias sagradas.', 'Áldric Forjanegra', 'abierta', 'urgente', null, '2026-12-12T09:20:00Z', '2026-12-12T09:20:00Z'),
+  (21, 'Reputación del gremio no sumada', 'Derrotó a doce trolls y su reputación sigue igual.', 'Cressida Lanzaclara', 'abierta', 'baja', null, '2026-12-06T19:05:00Z', '2026-12-06T19:05:00Z'),
+  (22, 'La montura no es la del retrato', 'Compró un corcel negro y ha recibido una cabra con mal genio.', 'Darian Trotamundos', 'en_progreso', 'media', 'Brisa la Escriba', '2026-11-30T10:30:00Z', '2026-12-03T12:00:00Z'),
+  (23, 'El cuervo de confirmación no apareció', 'No ha recibido el cuervo con el resumen de su encargo.', 'Adra Pielroble', 'resuelta', 'baja', 'Brisa la Escriba', '2026-11-22T08:15:00Z', '2026-11-22T11:45:00Z'),
+  (24, 'Peaje de puente inesperado', 'Un troll le cobró peaje en un trayecto que era gratuito.', 'Jareth Vadoalto', 'abierta', 'media', null, '2026-12-07T17:35:00Z', '2026-12-07T17:35:00Z'),
+  (25, 'Copia del contrato de escudero', 'Necesita un duplicado sellado para presentarlo en el castillo.', 'Rowena Escudofiel', 'cerrada', 'baja', 'Maestre Aldous', '2026-11-10T12:50:00Z', '2026-11-11T09:10:00Z'),
+  (26, 'La piedra de regreso lo lleva a otra taberna', 'Cada vez que la usa aparece en la cocina de una posada desconocida.', 'Aelis Vientoclaro', 'en_progreso', 'alta', 'Brisa la Escriba', '2026-12-09T15:00:00Z', '2026-12-11T10:40:00Z'),
+  (27, 'Misión duplicada en el tablón', 'Aceptó dos veces la misma caza de ratas por un error del tablón.', 'Sigrid Cazarratas', 'resuelta', 'media', 'Brisa la Escriba', '2026-11-26T20:15:00Z', '2026-11-28T10:30:00Z'),
+  (28, 'Retraso en el rescate de la aldea', 'Los refuerzos llegaron cuatro días después de lo prometido.', 'Milo Campoverde', 'abierta', 'alta', null, '2026-12-03T09:45:00Z', '2026-12-03T09:45:00Z'),
+  (29, 'Baja del coro de bardos', 'Los bardos siguen cantando bajo su ventana cada mañana.', 'Tessa Sueñoligero', 'cerrada', 'baja', 'Brisa la Escriba', '2026-11-14T11:20:00Z', '2026-11-14T15:00:00Z'),
+  (30, 'Pociones caducadas en la enfermería', 'Tres aventureros se han convertido en rana tras beberlas.', 'Ruben Manosanta', 'en_progreso', 'urgente', 'Maestre Aldous', '2026-12-10T08:10:00Z', '2026-12-11T14:25:00Z'),
+  (31, 'La misión no aparece en su diario', 'Aceptó el encargo, pero su diario mágico sigue en blanco.', 'Eryn Plumaveloz', 'abierta', 'media', null, '2026-12-02T18:30:00Z', '2026-12-02T18:30:00Z'),
+  (32, 'Error en el reparto del oro', 'Su grupo cobró menos oro del que marcaba el contrato.', 'Dorian Bolsarrota', 'en_progreso', 'alta', 'Brisa la Escriba', '2026-11-29T10:05:00Z', '2026-12-05T11:50:00Z'),
+  (33, 'Varita entregada sin cristal', 'La varita llegó sin el cristal que canaliza los hechizos.', 'Silvana Chispazul', 'resuelta', 'baja', 'Brisa la Escriba', '2026-11-21T16:00:00Z', '2026-11-23T09:20:00Z'),
+  (34, 'Grimorio escrito solo en élfico', 'El manual de hechizos no trae traducción a la lengua común.', 'Andras Medialengua', 'cerrada', 'baja', 'Brisa la Escriba', '2026-11-16T13:35:00Z', '2026-11-18T10:00:00Z'),
+  (35, 'Vale de armería no válido', 'El herrero dice que el vale ya fue canjeado por otro héroe.', 'Nadia Filonoble', 'abierta', 'alta', null, '2026-12-08T12:40:00Z', '2026-12-08T12:40:00Z'),
+  (36, 'Cofre con olor a pantano', 'El cofre llegó húmedo y con una rana dentro.', 'Viktor Botasecas', 'resuelta', 'media', 'Brisa la Escriba', '2026-11-24T09:55:00Z', '2026-11-26T14:10:00Z'),
+  (37, 'Exige hablar con el maestre del gremio', 'Pide que un maestre revise en persona su expulsión del clan.', 'Beatrix Vozdetrueno', 'en_progreso', 'urgente', 'Maestre Aldous', '2026-12-06T10:25:00Z', '2026-12-09T17:00:00Z'),
+  (38, 'Huevo de dragón entregado al vecino', 'El huevo se dejó en la casa de al lado y ya ha empezado a moverse.', 'Fendrel Guardanidos', 'resuelta', 'media', 'Brisa la Escriba', '2026-11-27T15:45:00Z', '2026-11-29T10:15:00Z'),
+  (39, 'Precio distinto en dos mercaderes', 'La misma daga cuesta menos en el puesto del puerto.', 'Inga Cuentamonedas', 'abierta', 'baja', null, '2026-12-04T13:00:00Z', '2026-12-04T13:00:00Z'),
+  (40, 'Dragón suelto en la plaza del mercado', 'Pidió un domador urgente hace tres días y el dragón ya ha elegido puesto.', 'Toren Cenizalta', 'abierta', 'urgente', null, '2026-12-12T11:35:00Z', '2026-12-12T11:35:00Z')
+on conflict (id) do update set
+  title = excluded.title,
+  description = excluded.description,
+  customer = excluded.customer,
+  status = excluded.status,
+  priority = excluded.priority,
+  assignee = excluded.assignee,
+  created_at = excluded.created_at,
+  updated_at = excluded.updated_at;
+
+select setval(
+  pg_get_serial_sequence('public.tickets', 'id'),
+  (select max(id) from public.tickets)
+);

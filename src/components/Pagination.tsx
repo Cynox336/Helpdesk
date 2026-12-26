@@ -5,7 +5,7 @@ interface PaginationProps {
 }
 
 const buttonClass =
-  'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50'
+  'rounded-md border border-amber-700 bg-stone-900 text-amber-200 px-3 py-1.5 text-sm hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50'
 
 export function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
   if (totalPages <= 1) return null
@@ -20,7 +20,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       >
         Anterior
       </button>
-      <span className="text-sm text-slate-600">
+      <span className="text-sm text-stone-300">
         Página {page} de {totalPages}
       </span>
       <button

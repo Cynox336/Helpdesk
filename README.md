@@ -1,7 +1,8 @@
 # HelpDesk
 
-Panel de gestión de incidencias para equipos de atención al cliente, inspirado en mi experiencia
-gestionando pedidos e incidencias con un CRM.
+Panel de gestión de incidencias ambientado en un gremio de aventureros: grifos mensajeros que no llegan,
+espadas malditas y dragones sueltos. Por debajo es una herramienta de atención al cliente, inspirada en mi
+experiencia gestionando pedidos e incidencias con un CRM.
 
 > 🚧 En desarrollo. Consulta el [plan de la versión 1](PLAN.md).
 
@@ -12,10 +13,15 @@ gestionando pedidos e incidencias con un CRM.
 - React Router (filtros guardados en la URL)
 - TanStack Query (carga de datos, caché, estados de carga y error)
 - React Hook Form + Zod (formularios)
-- Supabase (base de datos y autenticación), pendiente
+- Supabase (base de datos; autenticación pendiente)
 - Vitest + Testing Library
 
 ## Arrancar el proyecto
+
+1. Crea un proyecto en [Supabase](https://supabase.com).
+2. En su SQL Editor, ejecuta `supabase/schema.sql` y después `supabase/seed.sql`.
+3. Copia `.env.example` a `.env.local` y rellena la URL y la clave `publishable`.
+4. Instala las dependencias y arranca la aplicación:
 
 ```bash
 npm install
@@ -36,10 +42,13 @@ npm run dev
 
 ```
 src/
-  api/         Acceso a datos (hoy datos ficticios, después Supabase)
+  api/         Acceso a datos en Supabase
   components/  Componentes reutilizables
-  data/        Datos ficticios
-  lib/         Lógica sin interfaz (filtros, etc.), fácil de testear
+  data/        Datos ficticios para los tests
+  lib/         Lógica sin interfaz (filtros, etc.) y cliente de Supabase
   pages/       Una página por ruta
   types/       Tipos de TypeScript
+supabase/
+  schema.sql   Tablas y permisos
+  seed.sql     Incidencias de ejemplo
 ```
