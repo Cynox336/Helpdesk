@@ -12,6 +12,11 @@ type Seed = [
   updatedAt: string,
 ]
 
+const assigneeIds: Record<string, string> = {
+  'Brisa la Escriba': 'brisa',
+  'Maestre Aldous': 'jefe',
+}
+
 const seeds: Seed[] = [
   [1, 'El grifo mensajero no ha llegado', 'Lleva diez días esperando un paquete que debía traer un grifo del gremio.', 'Thalia Hojaplata', 'abierta', 'alta', null, '2026-12-01T09:15:00Z', '2026-12-01T09:15:00Z'],
   [2, 'Cobro doble en la subasta de la capital', 'Le han descontado dos veces el oro por el mismo escudo.', 'Bron Martillogrís', 'en_progreso', 'urgente', 'Brisa la Escriba', '2026-12-02T11:40:00Z', '2026-12-03T08:05:00Z'],
@@ -64,6 +69,7 @@ export const mockTickets: Ticket[] = seeds.map(
     status,
     priority,
     assignee,
+    assigneeId: assignee && assigneeIds[assignee],
     createdAt,
     updatedAt,
   }),

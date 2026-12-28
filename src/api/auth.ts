@@ -37,3 +37,12 @@ export async function getProfile(userId: string): Promise<Profile | null> {
   if (error) throw error
   return data
 }
+
+export async function getTeam(): Promise<Profile[]> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, fullName:full_name, role')
+    .order('full_name')
+  if (error) throw error
+  return data
+}

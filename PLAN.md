@@ -29,18 +29,18 @@ Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por
 - [x] Botones "Entrar como agente demo" y "Entrar como supervisor demo"
 - [x] Reglas RLS de lectura: solo con sesión, y cada rol ve los perfiles que le tocan
 
-## Fase 4: crear y gestionar incidencias
-- [ ] Reglas RLS de escritura: cada rol solo puede cambiar lo que le toca
-- [ ] Formulario de nueva incidencia (React Hook Form + Zod)
-- [ ] Cambiar estado y prioridad desde el detalle (`useMutation`)
-- [ ] Asignar incidencia a un agente (solo supervisor)
-- [ ] Comentarios en el detalle
-- [ ] Historial de cambios
-- [ ] Avisos de éxito o error tras cada acción
+## Fase 4: crear y gestionar incidencias ✅
+- [x] Reglas RLS de escritura: cada rol solo puede cambiar lo que le toca
+- [x] Formulario de nueva incidencia (React Hook Form + Zod)
+- [x] Cambiar estado y prioridad desde el detalle (`useMutation`)
+- [x] Asignar incidencia a un agente (solo supervisor)
+- [x] Comentarios en el detalle
+- [x] Historial de cambios
+- [x] Avisos de éxito o error tras cada acción
 
 ## Fase 5: calidad y publicación
 - [ ] Revisar accesibilidad: teclado, foco visible, etiquetas, contraste
-- [ ] Tests de formularios y permisos por rol
+- [x] Tests de formularios y permisos por rol
 - [ ] 1 o 2 tests de punta a punta con Playwright (login → crear incidencia)
 - [ ] GitHub Actions: lint, tests y build en cada push
 - [ ] Desplegar en Vercel

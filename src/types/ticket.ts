@@ -12,6 +12,10 @@ export interface Ticket {
   status: TicketStatus
   priority: TicketPriority
   assignee: string | null
+  assigneeId: string | null
   createdAt: string
   updatedAt: string
 }
+
+export type TicketDraft = Pick<Ticket, 'title' | 'description' | 'customer' | 'priority'>
+export type TicketChanges = Partial<TicketDraft & Pick<Ticket, 'status' | 'assigneeId'>>

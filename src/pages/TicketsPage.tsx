@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { getTickets } from '../api/tickets'
 import { Pagination } from '../components/Pagination'
 import { PriorityBadge, StatusBadge } from '../components/StatusBadge'
+import { formatDate } from '../lib/dates'
 import { filterTickets } from '../lib/filterTickets'
 import { priorityLabel, sortFieldLabels, statusLabel } from '../lib/labels'
 import { paginate } from '../lib/paginate'
@@ -15,12 +16,11 @@ import {
   type SortField,
   type TicketSort,
 } from '../lib/sortTickets'
+import { primaryButtonClass } from '../lib/styles'
 import { FILTER_PARAMS, PARAM, hasActiveFilters, parseTicketQuery } from '../lib/ticketQuery'
 import { TICKET_PRIORITIES, TICKET_STATUSES } from '../types/ticket'
 
 const PAGE_SIZE = 10
-
-const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short', timeStyle: 'short' })
 
 const fieldClass = 'rounded-md border border-amber-900 bg-stone-900 px-3 py-2 text-stone-100 placeholder:text-stone-400'
 
@@ -105,7 +105,12 @@ export function TicketsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 font-display text-3xl font-bold text-amber-300">Tablón de incidencias</h1>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-3xl font-bold text-amber-300">Tablón de incidencias</h1>
+        <Link to="/tickets/nueva" className={primaryButtonClass}>
+          Nueva incidencia
+        </Link>
+      </div>
 
       <div className="mb-4 grid items-end gap-3 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_auto]">
         <label className="flex flex-col gap-1 text-sm">
@@ -223,7 +228,7 @@ export function TicketsPage() {
                       <PriorityBadge priority={t.priority} />
                     </td>
                     <td data-label="Actualizada" className={`${cellClass} text-stone-400`}>
-                      {dateFormat.format(new Date(t.updatedAt))}
+                      {formatDate(t.updatedAt)}
                     </td>
                   </tr>
                 ))}

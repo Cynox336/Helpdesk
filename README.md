@@ -22,7 +22,8 @@ experiencia gestionando pedidos e incidencias con un CRM.
 2. En su SQL Editor, ejecuta por orden `supabase/schema.sql`, `supabase/seed.sql` y `supabase/auth.sql`.
 3. En Authentication, desactiva el registro público y crea los usuarios `agente@helpdesk.demo` y
    `supervisor@helpdesk.demo` con la misma contraseña, exclusiva para la demo.
-4. Ejecuta `supabase/demo.sql` para asignarles nombre y rol.
+4. Ejecuta `supabase/demo.sql` para asignarles nombre y rol, y después `supabase/gestion.sql`. Si más adelante
+   repites `seed.sql` o `auth.sql`, ejecuta otra vez `gestion.sql`.
 5. Copia `.env.example` a `.env.local` y rellena la URL, la clave `publishable` y la contraseña de la demo.
    Esa contraseña es pública, porque acaba en el código del navegador.
 6. Instala las dependencias y arranca la aplicación:
@@ -31,6 +32,16 @@ experiencia gestionando pedidos e incidencias con un CRM.
 npm install
 npm run dev
 ```
+
+## Permisos por rol
+
+| Acción | Agente | Supervisor |
+|---|---|---|
+| Ver, crear y comentar incidencias | Sí | Sí |
+| Editar, cambiar estado y prioridad | Solo las que tiene asignadas | Todas |
+| Asignar a otra persona | No | Sí |
+
+Las reglas se aplican en la base de datos con RLS, y el historial lo escribe un trigger.
 
 ## Scripts
 
@@ -50,6 +61,7 @@ src/
   auth/        Sesión y rutas protegidas
   components/  Componentes reutilizables
   data/        Datos ficticios para los tests
+  notices/     Avisos de éxito y error
   lib/         Lógica sin interfaz (filtros, etc.) y cliente de Supabase
   pages/       Una página por ruta
   types/       Tipos de TypeScript
@@ -58,4 +70,5 @@ supabase/
   seed.sql     Incidencias de ejemplo
   auth.sql     Perfiles, roles y permisos
   demo.sql     Cuentas de demostración
+  gestion.sql  Permisos de escritura, comentarios e historial
 ```

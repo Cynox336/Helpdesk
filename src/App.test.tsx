@@ -3,11 +3,13 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { getComments, getEvents } from './api/activity'
 import { getProfile, onUserChange, signIn, signInDemo, signOut } from './api/auth'
 import { getTicket, getTickets } from './api/tickets'
 import App from './App'
 import { mockTickets } from './data/mockTickets'
 
+vi.mock('./api/activity')
 vi.mock('./api/auth')
 vi.mock('./api/tickets')
 
@@ -33,6 +35,8 @@ beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(getTickets).mockResolvedValue(mockTickets)
   vi.mocked(getTicket).mockResolvedValue(mockTickets[2])
+  vi.mocked(getComments).mockResolvedValue([])
+  vi.mocked(getEvents).mockResolvedValue([])
   vi.mocked(getProfile).mockImplementation(async (id) =>
     id === 'jefe'
       ? { id, fullName: 'Maestre Aldous', role: 'supervisor' }
