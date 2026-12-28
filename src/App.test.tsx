@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getComments, getEvents } from './api/activity'
 import { getProfile, onUserChange, signIn, signInDemo, signOut } from './api/auth'
 import { getTicket, getTickets } from './api/tickets'
@@ -30,6 +30,10 @@ function renderApp(url: string, userId: string | null) {
     </QueryClientProvider>,
   )
 }
+
+beforeAll(async () => {
+  await Promise.all([import('./pages/LoginPage'), import('./pages/TicketDetailPage')])
+}, 30_000)
 
 beforeEach(() => {
   vi.resetAllMocks()

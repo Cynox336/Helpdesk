@@ -2,12 +2,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import { createTicket } from '../api/tickets'
 import { TicketForm } from '../components/TicketForm'
+import { usePageTitle } from '../lib/usePageTitle'
 import { useNotify } from '../notices/noticeContext'
 import type { TicketDraft } from '../types/ticket'
 
 const EMPTY_DRAFT: TicketDraft = { title: '', customer: '', priority: 'media', description: '' }
 
 export function NewTicketPage() {
+  usePageTitle('Nueva incidencia')
   const navigate = useNavigate()
   const notify = useNotify()
   const queryClient = useQueryClient()

@@ -4,10 +4,12 @@ import { getTicket } from '../api/tickets'
 import { useProfile } from '../auth/authContext'
 import { TicketForm } from '../components/TicketForm'
 import { canManageTicket } from '../lib/permissions'
+import { usePageTitle } from '../lib/usePageTitle'
 import { useUpdateTicket } from '../lib/useUpdateTicket'
 
 export function EditTicketPage() {
   const id = Number(useParams().id)
+  usePageTitle(`Editar incidencia #${id}`)
   const navigate = useNavigate()
   const profile = useProfile()
   const update = useUpdateTicket(id)

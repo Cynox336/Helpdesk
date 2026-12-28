@@ -8,9 +8,11 @@ import { ManageTicketPanel } from '../components/ManageTicketPanel'
 import { PriorityBadge, StatusBadge } from '../components/StatusBadge'
 import { canManageTicket } from '../lib/permissions'
 import { panelClass } from '../lib/styles'
+import { usePageTitle } from '../lib/usePageTitle'
 
 export function TicketDetailPage() {
   const id = Number(useParams().id)
+  usePageTitle(`Incidencia #${id}`)
   const profile = useProfile()
   const { data: ticket, isPending, isError, error } = useQuery({
     queryKey: ['tickets', id],

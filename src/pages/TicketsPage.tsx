@@ -18,6 +18,7 @@ import {
 } from '../lib/sortTickets'
 import { primaryButtonClass } from '../lib/styles'
 import { FILTER_PARAMS, PARAM, hasActiveFilters, parseTicketQuery } from '../lib/ticketQuery'
+import { usePageTitle } from '../lib/usePageTitle'
 import { TICKET_PRIORITIES, TICKET_STATUSES } from '../types/ticket'
 
 const PAGE_SIZE = 10
@@ -56,6 +57,7 @@ function SortableHeader({ field, sort, onSort }: SortableHeaderProps) {
 }
 
 export function TicketsPage() {
+  usePageTitle('Incidencias')
   const [searchParams, setSearchParams] = useSearchParams()
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['tickets'],

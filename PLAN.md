@@ -38,13 +38,14 @@ Marca cada tarea con `[x]` al terminarla. Haz un commit (o una pull request) por
 - [x] Historial de cambios
 - [x] Avisos de éxito o error tras cada acción
 
-## Fase 5: calidad y publicación
-- [ ] Revisar accesibilidad: teclado, foco visible, etiquetas, contraste
+## Fase 5: calidad y publicación ✅
+- [x] Revisar accesibilidad: teclado, foco visible, etiquetas, contraste
 - [x] Tests de formularios y permisos por rol
-- [ ] 1 o 2 tests de punta a punta con Playwright (login → crear incidencia)
-- [ ] GitHub Actions: lint, tests y build en cada push
-- [ ] Desplegar en Vercel
-- [ ] README final con capturas, demo y decisiones técnicas
+- [x] 1 o 2 tests de punta a punta con Playwright (login → crear incidencia)
+- [x] Reinicio nocturno de los datos de la demo
+- [x] GitHub Actions: lint, tests y build en cada push
+- [x] Desplegar en Vercel
+- [x] README final con capturas, demo y decisiones técnicas
 
 ## Versión 2 (después)
 - Panel del supervisor con métricas y gráficos

@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
-import { NavLink, Outlet } from 'react-router'
+import { Suspense, useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { signOut } from '../api/auth'
 import { useAuth } from '../auth/authContext'
 import { roleLabels } from '../lib/labels'
@@ -7,12 +8,28 @@ import { roleLabels } from '../lib/labels'
 export function Layout() {
   const auth = useAuth()
   const logout = useMutation({ mutationFn: signOut })
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+  const mainRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    mainRef.current?.focus()
+  }, [pathname])
+
   const hasSession = auth.status === 'signedIn' || auth.status === 'error'
 
   return (
     <div className="min-h-screen">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:rounded-md focus:bg-amber-300 focus:px-3 focus:py-2 focus:text-stone-950"
+      >
+        Saltar al contenido
+      </a>
       <header className="border-b-2 border-amber-800 bg-stone-900">
-        <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+        <nav aria-label="Principal" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <span className="flex flex-col">
             <span className="font-display text-xl font-bold text-amber-300">HelpDesk</span>
             <span className="text-xs text-stone-400">Gremio de aventureros</span>
@@ -47,13 +64,20 @@ export function Layout() {
           )}
         </nav>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main
+        id="contenido"
+        ref={mainRef}
+        tabIndex={-1}
+        className="mx-auto max-w-6xl px-4 py-6 focus:outline-none"
+      >
         {logout.isError && (
           <p role="alert" className="mb-4 text-red-400">
             No se ha podido cerrar la sesión. Inténtalo de nuevo.
           </p>
         )}
-        <Outlet />
+        <Suspense fallback={<p className="text-stone-400">Cargando…</p>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )
