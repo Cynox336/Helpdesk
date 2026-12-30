@@ -2,11 +2,11 @@ import type { Role } from '../types/profile'
 import type { TicketPriority, TicketStatus } from '../types/ticket'
 import type { SortField } from './sortTickets'
 
-export const statusStyles: Record<TicketStatus, { label: string; className: string }> = {
-  abierta: { label: 'Abierta', className: 'bg-yellow-500' },
-  en_progreso: { label: 'En progreso', className: 'bg-sky-500' },
-  resuelta: { label: 'Resuelta', className: 'bg-green-500' },
-  cerrada: { label: 'Cerrada', className: 'bg-stone-500' },
+export const statusStyles: Record<TicketStatus, { label: string; className: string; icon: string }> = {
+  abierta: { label: 'Abierta', className: 'text-yellow-500', icon: '✦' },
+  en_progreso: { label: 'En progreso', className: 'text-sky-500', icon: '◐' },
+  resuelta: { label: 'Resuelta', className: 'text-green-500', icon: '✓' },
+  cerrada: { label: 'Cerrada', className: 'text-stone-500', icon: '✕' },
 }
 
 export const priorityStyles: Record<TicketPriority, { label: string; className: string }> = {
